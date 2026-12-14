@@ -1,1 +1,0 @@
-# modulo-gimnasio-odoo
