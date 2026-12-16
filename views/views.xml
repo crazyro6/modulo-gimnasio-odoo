@@ -1,5 +1,6 @@
 <odoo>
   <data>
+  <!-- TODO  -->
     <!-- explicit list view definition -->
 <!--
     <record model="ir.ui.view" id="modulo-gimnasio.list">
