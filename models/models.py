@@ -17,22 +17,25 @@ from odoo import models, fields, api
 #         for record in self:
 #             record.value2 = float(record.value) / 100
 
-class gimnasio_socio(models.Model):
-    _name = 'gimanasio.socio'
+class GimnasioSocio(models.Model):
+    _name = 'gimnasio.socio'
     _description = 'Socio del gimnasio'
 
+    _sql_constraints = [
+        ("dni_unico", "UNIQUE(dni)", "El campo de DNI tiene que ser único"),
+    ]
     name = fields.Char(string = "Nombre", required = True)
     surname = fields.Char(string="Apellido", required=True)
     dni = fields.Char(string="DNI", required=True)
     email = fields.Char(string="Email", required=True)
-    phone = fields.Integer(string="Teléfono", required=True)
+    phone = fields.Char(string="Teléfono", required=True)
     estado = fields.Selection(
         selection=[
             ('activo', 'Activo'),
             ('inactivo', 'Inactivo'),
         ], 
         string = "Estado",
-        default= "Activo",
+        default= "activo",
         required = True
     )
     fecha_alta = fields.Date(string="Fecha de alta", required=True)
