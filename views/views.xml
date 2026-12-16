@@ -1,11 +1,37 @@
 <odoo>
   <data>
-  <!-- TODO  -->
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="modulo-gimnasio.list">
-      <field name="name">modulo-gimnasio list</field>
-      <field name="model">modulo-gimnasio.modulo-gimnasio</field>
+    <record model="ir.ui.view" id="view_socio_list">
+      <field name="name">gimnasio.socio.list</field>
+      <field name="model">gimnasio.socio</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="surname"/>
+          <field name="dni"/>
+          <field name="email"/>
+          <field name="phone"/>
+          <field name="estado"/>
+          <field name="fecha_alta"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_socio">
+      <field name="name">Socios</field>
+      <field name="res_model">gimnasio.socio</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem name="Gimnasio" id="menu_gimnasio_root"/>
+    <menuitem name="Socios" id="menu_socio" parent="menu_gimnasio_root"
+              action="action_socio"/>
+
+    <!-- Plantilla original de Odoo: ejemplos comentados para consultar.
+         No se cargan mientras permanezcan dentro de estos comentarios. -->
+    <!--
+    <record model="ir.ui.view" id="modulo_gimnasio.list">
+      <field name="name">modulo_gimnasio list</field>
+      <field name="model">modulo_gimnasio.modulo_gimnasio</field>
       <field name="arch" type="xml">
         <list>
           <field name="name"/>
@@ -14,22 +40,21 @@
         </list>
       </field>
     </record>
--->
+    -->
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="modulo-gimnasio.action_window">
-      <field name="name">modulo-gimnasio window</field>
-      <field name="res_model">modulo-gimnasio.modulo-gimnasio</field>
+    <!--
+    <record model="ir.actions.act_window" id="modulo_gimnasio.action_window">
+      <field name="name">modulo_gimnasio window</field>
+      <field name="res_model">modulo_gimnasio.modulo_gimnasio</field>
       <field name="view_mode">list,form</field>
     </record>
--->
+    -->
 
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="modulo-gimnasio.action_server">
-      <field name="name">modulo-gimnasio server</field>
-      <field name="model_id" ref="model_modulo-gimnasio_modulo-gimnasio"/>
+    <!-- Ejemplo opcional de acción de servidor; para Socios no hace falta. -->
+    <!--
+    <record model="ir.actions.server" id="modulo_gimnasio.action_server">
+      <field name="name">modulo_gimnasio server</field>
+      <field name="model_id" ref="model_modulo_gimnasio_modulo_gimnasio"/>
       <field name="state">code</field>
       <field name="code">
         action = {
@@ -39,23 +64,16 @@
         }
       </field>
     </record>
--->
+    -->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="modulo-gimnasio" id="modulo-gimnasio.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="modulo-gimnasio.menu_1" parent="modulo-gimnasio.menu_root"/>
-    <menuitem name="Menu 2" id="modulo-gimnasio.menu_2" parent="modulo-gimnasio.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="modulo-gimnasio.menu_1_list" parent="modulo-gimnasio.menu_1"
-              action="modulo-gimnasio.action_window"/>
-    <menuitem name="Server to list" id="modulo-gimnasio" parent="modulo-gimnasio.menu_2"
-              action="modulo-gimnasio.action_server"/>
--->
+    <!--
+    <menuitem name="modulo_gimnasio" id="menu_root"/>
+    <menuitem name="Menu 1" id="menu_1" parent="menu_root"/>
+    <menuitem name="Menu 2" id="menu_2" parent="menu_root"/>
+    <menuitem name="List" id="menu_1_list" parent="menu_1"
+              action="action_window"/>
+    <menuitem name="Server to list" id="menu_2_server" parent="menu_2"
+              action="action_server"/>
+    -->
   </data>
 </odoo>
