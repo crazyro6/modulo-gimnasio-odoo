@@ -24,11 +24,13 @@ class GimnasioSocio(models.Model):
     _sql_constraints = [
         ("dni_unico", "UNIQUE(dni)", "El campo de DNI tiene que ser único"),
     ]
-    name = fields.Char(string = "Nombre", required = True)
-    surname = fields.Char(string="Apellido", required=True)
+    partner_id = fields.Many2one(
+        "res.partner",
+        string="Contacto",
+        required=True,
+        ondelete="restrict",
+    )
     dni = fields.Char(string="DNI", required=True)
-    email = fields.Char(string="Email", required=True)
-    phone = fields.Char(string="Teléfono", required=True)
     estado = fields.Selection(
         selection=[
             ('activo', 'Activo'),
