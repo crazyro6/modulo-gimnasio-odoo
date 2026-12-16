@@ -39,3 +39,4 @@ class GimnasioSocio(models.Model):
         required = True
     )
     fecha_alta = fields.Date(string="Fecha de alta", required=True)
+
