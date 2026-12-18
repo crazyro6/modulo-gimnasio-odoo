@@ -22,8 +22,9 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
+        'views/menu_views.xml',
+        'views/socios_views.xml',
+        'views/entrenador_views.xml',
         'views/templates.xml',
         'security/ir.model.access.csv',
     ],

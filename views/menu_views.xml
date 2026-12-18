@@ -1,0 +1,5 @@
+<odoo>
+  <data>
+    <menuitem name="Gimnasio" id="menu_gimnasio_root"/>
+  </data>
+</odoo>

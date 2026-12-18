@@ -42,3 +42,25 @@ class GimnasioSocio(models.Model):
     )
     fecha_alta = fields.Date(string="Fecha de alta", required=True)
 
+
+class GimnasioEntrenador(models.Model):
+    _name = 'gimnasio.entrenador'
+    _description = 'Entrenador del gimnasio'
+
+    _sql_constraints = [
+        ("dni_unico", "UNIQUE(dni)", "El campo de DNI tiene que ser único"),
+    ]
+    partner_id = fields.Many2one(
+        "res.partner",
+        string="Contacto",
+        required=True,
+        ondelete="restrict",
+    )
+    dni = fields.Char(string="DNI", required=True)
+
+    currency_id = fields.Many2one(
+    "res.currency",
+    default=lambda self: self.env.company.currency_id,
+    )
+    precio = fields.Monetary(string = "Precio por sesión", currency_field="currency_id", required= True)
+    fecha_alta = fields.Date(string="Fecha de alta", required=True)
