@@ -1,0 +1,5 @@
+.gimnasio-list .o_list_table th,
+.gimnasio-list .o_list_table td {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}

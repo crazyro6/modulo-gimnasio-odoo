@@ -28,6 +28,11 @@ Long description of module's purpose
         'views/templates.xml',
         'security/ir.model.access.csv',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'modulo-gimnasio-odoo/static/src/css/gimnasio.css',
+        ],
+    },
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
