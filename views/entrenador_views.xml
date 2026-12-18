@@ -1,0 +1,49 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_entrenador_list">
+      <field name="name">gimnasio.entrenador.list</field>
+      <field name="model">gimnasio.entrenador</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="partner_id"/>
+          <field name="dni"/>
+          <field name="precio"/>
+          <field name="fecha_alta"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_entrenador_form">
+      <field name="name">gimnasio.entrenador.form</field>
+      <field name="model">gimnasio.entrenador</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group string="Contacto">
+                <field name="partner_id"/>
+              </group>
+              <group string="Datos del entrenador">
+                <field name="dni"/>
+                <field name="precio"/>
+                <field name="fecha_alta"/>
+                <!--TODO: agregar campos del modulo de contactos-->
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_entrenador">
+      <field name="name">Entrenadores</field>
+      <field name="res_model">gimnasio.entrenador</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem name="Gimnasio" id="menu_gimnasio_root"/>
+    <menuitem name="Entrenadores" id="menu_entrenador" parent="menu_gimnasio_root"
+              action="action_entrenador"/>
+
+  </data>
+</odoo>

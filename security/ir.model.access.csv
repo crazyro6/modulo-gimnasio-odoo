@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_gimnasio_socio,gimnasio.socio,model_gimnasio_socio,base.group_user,1,1,1,1
+access_gimnasio_entrenador,gimnasio.entrenador,model_gimnasio_entrenador,base.group_user,1,1,1,1
